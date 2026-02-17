@@ -3,6 +3,20 @@ define('SITE_URL', 'https://www.mygratuity.co.uk/');
 define('SITE_PATH', $_SERVER['DOCUMENT_ROOT']."/");
 define('GOOGLE_API_KEY', 'AIzaSyB9lnyYeM2uET3FGTRh2-8NkKuhiadih7o');
 
+
+
+// SumUp (card + Google Pay / Apple Pay)
+define('SUMUP_API_BASE', 'https://api.sumup.com');
+define('SUMUP_APP_ID', 'cc_classic_0VuLp4k1zLzbytGjT0e2MaHrLDxyU');
+define('SUMUP_APP_SECRET', 'cc_sk_classic_nVAzue1HycdY9pCwwO0eENY4Ly8DoDLq5gEsJYAU3MU2vnYG2V');
+define('SUMUP_MERCHANT_CODE', 'MKGRFR9P');
+define('SUMUP_MERCHANT_NAME', 'MyGratuity');
+
+// Pay page (Google Pay / Apple Pay)
+define('PAY_GOOGLE_MERCHANT_ID', 'BCR2DN5TR2JJJM2C');
+define('PAY_GOOGLE_ENV', 'PRODUCTION');
+
+
 $servername = "localhost";
 $db_username = "u4zhkgc5dzfkc";
 $database = "db2xil66xewhz8";
