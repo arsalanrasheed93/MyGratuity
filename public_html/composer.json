@@ -1,0 +1,6 @@
+{
+    "require": {
+        "convertapi/convertapi-php": "^1.5",
+        "sumup/sumup-ecom-php-sdk": "^1.1"
+    }
+}

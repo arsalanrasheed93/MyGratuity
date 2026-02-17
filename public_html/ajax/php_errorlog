@@ -1,0 +1,116 @@
+[06-Apr-2023 21:29:17 UTC] PHP Parse error:  syntax error, unexpected end of file in /home/customer/www/dev.mygratuity.co.uk/public_html/ajax/refresh-list.php on line 230
+[06-Apr-2023 21:29:45 UTC] PHP Parse error:  syntax error, unexpected end of file in /home/customer/www/dev.mygratuity.co.uk/public_html/ajax/refresh-list.php on line 230
+[06-Apr-2023 21:29:48 UTC] PHP Parse error:  syntax error, unexpected end of file in /home/customer/www/dev.mygratuity.co.uk/public_html/ajax/refresh-list.php on line 230
+[06-Apr-2023 21:29:54 UTC] PHP Parse error:  syntax error, unexpected end of file in /home/customer/www/dev.mygratuity.co.uk/public_html/ajax/refresh-list.php on line 230
+[06-Apr-2023 21:29:56 UTC] PHP Parse error:  syntax error, unexpected end of file in /home/customer/www/dev.mygratuity.co.uk/public_html/ajax/refresh-list.php on line 230
+[06-Apr-2023 21:30:01 UTC] PHP Parse error:  syntax error, unexpected end of file in /home/customer/www/dev.mygratuity.co.uk/public_html/ajax/refresh-list.php on line 230
+[06-Apr-2023 21:30:04 UTC] PHP Parse error:  syntax error, unexpected end of file in /home/customer/www/dev.mygratuity.co.uk/public_html/ajax/refresh-list.php on line 230
+[08-Oct-2024 20:35:17 Europe/London] PHP Fatal error:  Uncaught TypeError: date(): Argument #2 ($timestamp) must be of type ?int, string given in /home/customer/www/mygratuity.co.uk/public_html/ajax/upload-report.php:37
+Stack trace:
+#0 /home/customer/www/mygratuity.co.uk/public_html/ajax/upload-report.php(37): date('Y-m-d H:i:s', '2024-02-11 16:0...')
+#1 {main}
+  thrown in /home/customer/www/mygratuity.co.uk/public_html/ajax/upload-report.php on line 37
+[08-Oct-2024 20:36:07 Europe/London] PHP Fatal error:  Uncaught TypeError: date(): Argument #2 ($timestamp) must be of type ?int, string given in /home/customer/www/mygratuity.co.uk/public_html/ajax/upload-report.php:37
+Stack trace:
+#0 /home/customer/www/mygratuity.co.uk/public_html/ajax/upload-report.php(37): date('Y-m-d H:i:s', '2024-02-11 16:0...')
+#1 {main}
+  thrown in /home/customer/www/mygratuity.co.uk/public_html/ajax/upload-report.php on line 37
+[08-Oct-2024 20:38:04 Europe/London] PHP Fatal error:  Uncaught TypeError: date(): Argument #2 ($timestamp) must be of type ?int, string given in /home/customer/www/mygratuity.co.uk/public_html/ajax/upload-report.php:37
+Stack trace:
+#0 /home/customer/www/mygratuity.co.uk/public_html/ajax/upload-report.php(37): date('Y-m-d H:i:s', '2024-02-11 16:0...')
+#1 {main}
+  thrown in /home/customer/www/mygratuity.co.uk/public_html/ajax/upload-report.php on line 37
+[08-Oct-2024 21:07:02 Europe/London] PHP Fatal error:  Uncaught TypeError: date(): Argument #2 ($timestamp) must be of type ?int, string given in /home/customer/www/mygratuity.co.uk/public_html/ajax/upload-report.php:37
+Stack trace:
+#0 /home/customer/www/mygratuity.co.uk/public_html/ajax/upload-report.php(37): date('Y-m-d H:i:s', '2024-02-11 16:0...')
+#1 {main}
+  thrown in /home/customer/www/mygratuity.co.uk/public_html/ajax/upload-report.php on line 37
+[08-Oct-2024 21:11:04 Europe/London] PHP Fatal error:  Uncaught TypeError: date(): Argument #2 ($timestamp) must be of type ?int, string given in /home/customer/www/mygratuity.co.uk/public_html/ajax/upload-report.php:37
+Stack trace:
+#0 /home/customer/www/mygratuity.co.uk/public_html/ajax/upload-report.php(37): date('Y-m-d H:i:s', '2024-02-11 16:0...')
+#1 {main}
+  thrown in /home/customer/www/mygratuity.co.uk/public_html/ajax/upload-report.php on line 37
+[08-Oct-2024 21:17:07 Europe/London] PHP Fatal error:  Uncaught TypeError: date(): Argument #2 ($timestamp) must be of type ?int, string given in /home/customer/www/mygratuity.co.uk/public_html/ajax/upload-report.php:37
+Stack trace:
+#0 /home/customer/www/mygratuity.co.uk/public_html/ajax/upload-report.php(37): date('Y-m-d H:i:s', '2024-02-11 16:0...')
+#1 {main}
+  thrown in /home/customer/www/mygratuity.co.uk/public_html/ajax/upload-report.php on line 37
+[08-Oct-2024 21:17:38 Europe/London] PHP Fatal error:  Uncaught TypeError: date(): Argument #2 ($timestamp) must be of type ?int, string given in /home/customer/www/mygratuity.co.uk/public_html/ajax/upload-report.php:37
+Stack trace:
+#0 /home/customer/www/mygratuity.co.uk/public_html/ajax/upload-report.php(37): date('Y-m-d H:i:s', '2024-02-11 16:0...')
+#1 {main}
+  thrown in /home/customer/www/mygratuity.co.uk/public_html/ajax/upload-report.php on line 37
+[08-Oct-2024 21:44:59 Europe/London] PHP Fatal error:  Uncaught TypeError: date(): Argument #2 ($timestamp) must be of type ?int, string given in /home/customer/www/mygratuity.co.uk/public_html/ajax/upload-report.php:37
+Stack trace:
+#0 /home/customer/www/mygratuity.co.uk/public_html/ajax/upload-report.php(37): date('Y-m-d H:i:s', '2024-02-11 16:0...')
+#1 {main}
+  thrown in /home/customer/www/mygratuity.co.uk/public_html/ajax/upload-report.php on line 37
+[08-Oct-2024 21:53:51 Europe/London] PHP Fatal error:  Uncaught TypeError: date(): Argument #2 ($timestamp) must be of type ?int, string given in /home/customer/www/mygratuity.co.uk/public_html/ajax/upload-report.php:37
+Stack trace:
+#0 /home/customer/www/mygratuity.co.uk/public_html/ajax/upload-report.php(37): date('Y-m-d H:i:s', '2024-10-02 22:4...')
+#1 {main}
+  thrown in /home/customer/www/mygratuity.co.uk/public_html/ajax/upload-report.php on line 37
+[30-Oct-2024 17:27:49 Europe/London] PHP Deprecated:  Creation of dynamic property Verot\Upload\Upload::$file_max_size_raw is deprecated in /home/customer/www/mygratuity.co.uk/public_html/includes/class.upload.php on line 1756
+[30-Oct-2024 17:27:49 Europe/London] PHP Deprecated:  Creation of dynamic property ConvertApi\Task::$fromFormat is deprecated in /home/customer/www/mygratuity.co.uk/public_html/vendor/convertapi/convertapi-php/lib/ConvertApi/Task.php on line 11
+[30-Oct-2024 17:27:49 Europe/London] PHP Deprecated:  Creation of dynamic property ConvertApi\Task::$toFormat is deprecated in /home/customer/www/mygratuity.co.uk/public_html/vendor/convertapi/convertapi-php/lib/ConvertApi/Task.php on line 12
+[30-Oct-2024 17:27:49 Europe/London] PHP Deprecated:  Creation of dynamic property ConvertApi\Task::$params is deprecated in /home/customer/www/mygratuity.co.uk/public_html/vendor/convertapi/convertapi-php/lib/ConvertApi/Task.php on line 13
+[30-Oct-2024 17:27:49 Europe/London] PHP Deprecated:  Creation of dynamic property ConvertApi\Task::$conversionTimeout is deprecated in /home/customer/www/mygratuity.co.uk/public_html/vendor/convertapi/convertapi-php/lib/ConvertApi/Task.php on line 14
+[30-Oct-2024 17:27:49 Europe/London] PHP Deprecated:  Creation of dynamic property ConvertApi\FileUpload::$filePath is deprecated in /home/customer/www/mygratuity.co.uk/public_html/vendor/convertapi/convertapi-php/lib/ConvertApi/FileUpload.php on line 9
+[30-Oct-2024 17:27:49 Europe/London] PHP Deprecated:  Creation of dynamic property ConvertApi\FileUpload::$_fileName is deprecated in /home/customer/www/mygratuity.co.uk/public_html/vendor/convertapi/convertapi-php/lib/ConvertApi/FileUpload.php on line 10
+[30-Oct-2024 17:27:49 Europe/London] PHP Deprecated:  Creation of dynamic property ConvertApi\FileUpload::$_result is deprecated in /home/customer/www/mygratuity.co.uk/public_html/vendor/convertapi/convertapi-php/lib/ConvertApi/FileUpload.php on line 31
+[30-Oct-2024 17:27:49 Europe/London] PHP Fatal error:  Uncaught ConvertApi\Error\Api: User credentials not set, secret or token must be passed. Code: 4013 in /home/customer/www/mygratuity.co.uk/public_html/vendor/convertapi/convertapi-php/lib/ConvertApi/Client.php:161
+Stack trace:
+#0 /home/customer/www/mygratuity.co.uk/public_html/vendor/convertapi/convertapi-php/lib/ConvertApi/Client.php(121): ConvertApi\Client->checkResponse(Object(CurlHandle), '{"Code":4013,"M...')
+#1 /home/customer/www/mygratuity.co.uk/public_html/vendor/convertapi/convertapi-php/lib/ConvertApi/Client.php(21): ConvertApi\Client->execute(Object(CurlHandle))
+#2 /home/customer/www/mygratuity.co.uk/public_html/vendor/convertapi/convertapi-php/lib/ConvertApi/Task.php(37): ConvertApi\Client->post('convert/heic/to...', Array, NULL)
+#3 /home/customer/www/mygratuity.co.uk/public_html/vendor/convertapi/convertapi-php/lib/ConvertApi/ConvertApi.php(74): ConvertApi\Task->run()
+#4 /home/customer/www/mygratuity.co.uk/public_html/ajax/save-profile.php(135): ConvertApi\ConvertApi::convert('jpg', Array, 'heic')
+#5 {main}
+  thrown in /home/customer/www/mygratuity.co.uk/public_html/vendor/convertapi/convertapi-php/lib/ConvertApi/Client.php on line 161
+[31-Oct-2024 16:20:40 Europe/London] PHP Deprecated:  Creation of dynamic property Verot\Upload\Upload::$file_max_size_raw is deprecated in /home/customer/www/mygratuity.co.uk/public_html/includes/class.upload.php on line 1756
+[31-Oct-2024 16:20:41 Europe/London] PHP Deprecated:  Creation of dynamic property Verot\Upload\Upload::$file_max_size_raw is deprecated in /home/customer/www/mygratuity.co.uk/public_html/includes/class.upload.php on line 1756
+[31-Oct-2024 16:32:41 Europe/London] PHP Deprecated:  Creation of dynamic property Verot\Upload\Upload::$file_max_size_raw is deprecated in /home/customer/www/mygratuity.co.uk/public_html/includes/class.upload.php on line 1756
+[27-Nov-2024 22:24:01 Europe/London] PHP Fatal error:  Uncaught TypeError: date(): Argument #2 ($timestamp) must be of type ?int, string given in /home/customer/www/mygratuity.co.uk/public_html/ajax/upload-report.php:37
+Stack trace:
+#0 /home/customer/www/mygratuity.co.uk/public_html/ajax/upload-report.php(37): date('Y-m-d H:i:s', '2023-05-31 08:2...')
+#1 {main}
+  thrown in /home/customer/www/mygratuity.co.uk/public_html/ajax/upload-report.php on line 37
+[27-Nov-2024 22:25:55 Europe/London] PHP Fatal error:  Uncaught TypeError: date(): Argument #2 ($timestamp) must be of type ?int, string given in /home/customer/www/mygratuity.co.uk/public_html/ajax/upload-report.php:37
+Stack trace:
+#0 /home/customer/www/mygratuity.co.uk/public_html/ajax/upload-report.php(37): date('Y-m-d H:i:s', '2023-05-31 08:2...')
+#1 {main}
+  thrown in /home/customer/www/mygratuity.co.uk/public_html/ajax/upload-report.php on line 37
+[27-Nov-2024 22:26:44 Europe/London] PHP Fatal error:  Uncaught TypeError: date(): Argument #2 ($timestamp) must be of type ?int, string given in /home/customer/www/mygratuity.co.uk/public_html/ajax/upload-report.php:37
+Stack trace:
+#0 /home/customer/www/mygratuity.co.uk/public_html/ajax/upload-report.php(37): date('Y-m-d H:i:s', '2023-05-31 08:2...')
+#1 {main}
+  thrown in /home/customer/www/mygratuity.co.uk/public_html/ajax/upload-report.php on line 37
+[27-Nov-2024 22:33:31 Europe/London] PHP Fatal error:  Uncaught TypeError: date(): Argument #2 ($timestamp) must be of type ?int, string given in /home/customer/www/mygratuity.co.uk/public_html/ajax/upload-report.php:37
+Stack trace:
+#0 /home/customer/www/mygratuity.co.uk/public_html/ajax/upload-report.php(37): date('Y-m-d H:i:s', '2023-05-31 08:2...')
+#1 {main}
+  thrown in /home/customer/www/mygratuity.co.uk/public_html/ajax/upload-report.php on line 37
+[11-Jan-2025 17:14:08 Europe/London] PHP Fatal error:  Uncaught TypeError: date(): Argument #2 ($timestamp) must be of type ?int, string given in /home/customer/www/mygratuity.co.uk/public_html/ajax/upload-report.php:37
+Stack trace:
+#0 /home/customer/www/mygratuity.co.uk/public_html/ajax/upload-report.php(37): date('Y-m-d H:i:s', '2024-02-11 16:0...')
+#1 {main}
+  thrown in /home/customer/www/mygratuity.co.uk/public_html/ajax/upload-report.php on line 37
+[23-Feb-2025 17:59:00 Europe/London] PHP Fatal error:  Uncaught TypeError: date(): Argument #2 ($timestamp) must be of type ?int, string given in /home/customer/www/mygratuity.co.uk/public_html/ajax/upload-report.php:37
+Stack trace:
+#0 /home/customer/www/mygratuity.co.uk/public_html/ajax/upload-report.php(37): date('Y-m-d H:i:s', '2025-01-11 18:0...')
+#1 {main}
+  thrown in /home/customer/www/mygratuity.co.uk/public_html/ajax/upload-report.php on line 37
+[23-Feb-2025 18:28:26 Europe/London] PHP Fatal error:  Uncaught ConvertApi\Error\Api: User credentials not set, secret or token must be passed. Code: 4013 in /home/customer/www/mygratuity.co.uk/public_html/vendor/convertapi/convertapi-php/lib/ConvertApi/Client.php:161
+Stack trace:
+#0 /home/customer/www/mygratuity.co.uk/public_html/vendor/convertapi/convertapi-php/lib/ConvertApi/Client.php(121): ConvertApi\Client->checkResponse(Object(CurlHandle), '{"Code":4013,"M...')
+#1 /home/customer/www/mygratuity.co.uk/public_html/vendor/convertapi/convertapi-php/lib/ConvertApi/Client.php(21): ConvertApi\Client->execute(Object(CurlHandle))
+#2 /home/customer/www/mygratuity.co.uk/public_html/vendor/convertapi/convertapi-php/lib/ConvertApi/Task.php(37): ConvertApi\Client->post('convert/heic/to...', Array, NULL)
+#3 /home/customer/www/mygratuity.co.uk/public_html/vendor/convertapi/convertapi-php/lib/ConvertApi/ConvertApi.php(74): ConvertApi\Task->run()
+#4 /home/customer/www/mygratuity.co.uk/public_html/ajax/save-profile.php(137): ConvertApi\ConvertApi::convert('jpg', Array, 'heic')
+#5 {main}
+  thrown in /home/customer/www/mygratuity.co.uk/public_html/vendor/convertapi/convertapi-php/lib/ConvertApi/Client.php on line 161
+[24-Feb-2025 22:10:29 Europe/London] PHP Fatal error:  Uncaught TypeError: date(): Argument #2 ($timestamp) must be of type ?int, string given in /home/customer/www/mygratuity.co.uk/public_html/ajax/upload-report.php:37
+Stack trace:
+#0 /home/customer/www/mygratuity.co.uk/public_html/ajax/upload-report.php(37): date('Y-m-d H:i:s', '2025-01-11 18:0...')
+#1 {main}
+  thrown in /home/customer/www/mygratuity.co.uk/public_html/ajax/upload-report.php on line 37
