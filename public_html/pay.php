@@ -19,14 +19,15 @@ if ($total_amount <= 0) {
 $total_amount = number_format($total_amount, 2, '.', '');
 
 // Payment wallet config from includes/setup.php from includes/setup.php
-$gp_merchant_code   = SUMUP_MERCHANT_CODE;
-$gp_merchant_name   = SUMUP_MERCHANT_NAME;
+$su_merchant_code   = SUMUP_MERCHANT_CODE;
+$su_merchant_name   = SUMUP_MERCHANT_NAME;
 $gp_merchant_id     = PAY_GOOGLE_MERCHANT_ID;
 $gp_google_env      = PAY_GOOGLE_ENV;
-$gp_enabled         = ($gp_merchant_code !== '' && $gp_merchant_id !== '');
-$google_pay_config  = ($gp_merchant_id !== '' && $gp_merchant_name !== '') ? ['merchantId' => $gp_merchant_id, 'merchantName' => $gp_merchant_name] : null;
+$gp_enabled         = ($su_merchant_code !== '' && $gp_merchant_id !== '');
+$google_pay_config  = ($gp_merchant_id !== '' && $su_merchant_name !== '') ? ['merchantId' => $gp_merchant_id, 'merchantName' => $su_merchant_name] : null;
 $ap_enabled         = true;
-$apple_pay_domain   = parse_url(SITE_URL, PHP_URL_HOST) ?: ($_SERVER['HTTP_HOST'] ?? '');
+// $apple_pay_domain   = parse_url(SITE_URL, PHP_URL_HOST) ?: ($_SERVER['HTTP_HOST'] ?? '');
+$apple_pay_domain   = APPLE_PAY_DOMAIN;
 ?>
 <!DOCTYPE html>
 <html>
@@ -133,8 +134,8 @@ $apple_pay_domain   = parse_url(SITE_URL, PHP_URL_HOST) ?: ($_SERVER['HTTP_HOST'
         <?php if ($gp_enabled): ?>
         function initGooglePay() {
             var total = '<?php echo addslashes($total_amount); ?>';
-            var merchantName = '<?php echo addslashes($gp_merchant_name); ?>';
-            var gatewayMerchantId = '<?php echo addslashes($gp_merchant_code); ?>';
+            var merchantName = '<?php echo addslashes($su_merchant_name); ?>';
+            var gatewayMerchantId = '<?php echo addslashes($su_merchant_code); ?>';
             var googleMerchantId = '<?php echo addslashes($gp_merchant_id); ?>';
             var container = document.getElementById('google-pay-button-container');
             if (!container) return;
@@ -166,6 +167,25 @@ $apple_pay_domain   = parse_url(SITE_URL, PHP_URL_HOST) ?: ($_SERVER['HTTP_HOST'
                 allowedPaymentMethods: paymentDataRequest.allowedPaymentMethods
             };
 
+            // function sendPaymentToBackend(paymentData) {
+            //     document.getElementById('pay-loading').classList.remove('d-none');
+            //     var form = new FormData();
+            //     form.append('action', 'process_google_pay');
+            //     form.append('checkout_id', checkoutId);
+            //     form.append('google_pay', JSON.stringify(paymentData));
+            //     fetch(siteUrl + 'ajax/sumup-wallet.php', { method: 'POST', body: form })
+            //         .then(function(r) { return r.json(); })
+            //         .then(function(data) {
+            //             document.getElementById('pay-loading').classList.add('d-none');
+            //             if (data && data.ok) onPaymentSuccess(data);
+            //             else alert('Google Pay failed. Please try card below.');
+            //         })
+            //         .catch(function() {
+            //             document.getElementById('pay-loading').classList.add('d-none');
+            //             alert('Google Pay failed. Please try card below.');
+            //         });
+            // }
+
             function sendPaymentToBackend(paymentData) {
                 document.getElementById('pay-loading').classList.remove('d-none');
                 var form = new FormData();
@@ -176,13 +196,103 @@ $apple_pay_domain   = parse_url(SITE_URL, PHP_URL_HOST) ?: ($_SERVER['HTTP_HOST'
                     .then(function(r) { return r.json(); })
                     .then(function(data) {
                         document.getElementById('pay-loading').classList.add('d-none');
-                        if (data && data.ok) onPaymentSuccess(data);
-                        else alert('Google Pay failed. Please try card below.');
+                        if (data && data.ok) {
+                            var res = data.response;
+                            // 3DS challenge required
+                            if (res.status === 'PENDING' && res.next_step && res.next_step.url) {
+                                handle3DS(res.next_step, res.id || checkoutId);
+                            } else {
+                                onPaymentSuccess(data);
+                            }
+                        } else {
+                            alert('Google Pay failed. Please try card below.');
+                        }
                     })
                     .catch(function() {
                         document.getElementById('pay-loading').classList.add('d-none');
                         alert('Google Pay failed. Please try card below.');
                     });
+            }
+
+            function handle3DS(nextStep, checkoutId) {
+                // Step 1: fire the pre_action (fingerprinting) in a hidden iframe
+                if (nextStep.pre_action && nextStep.pre_action.url) {
+                    var fpForm = document.createElement('form');
+                    fpForm.method = nextStep.pre_action.method || 'POST';
+                    fpForm.action = nextStep.pre_action.url;
+                    fpForm.target = 'fp-iframe';
+                    // attach any pre_action payload fields
+                    var prePayload = nextStep.pre_action.payload || {};
+                    Object.keys(prePayload).forEach(function(k) {
+                        var inp = document.createElement('input');
+                        inp.type = 'hidden'; inp.name = k; inp.value = prePayload[k];
+                        fpForm.appendChild(inp);
+                    });
+                    var fpIframe = document.createElement('iframe');
+                    fpIframe.name = 'fp-iframe';
+                    fpIframe.style.cssText = 'display:none;width:0;height:0;border:0;';
+                    document.body.appendChild(fpIframe);
+                    document.body.appendChild(fpForm);
+                    fpForm.submit();
+                }
+
+                // Step 2: show the main 3DS challenge in a visible iframe overlay
+                var overlay = document.createElement('div');
+                overlay.style.cssText = 'position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.7);z-index:9999;display:flex;align-items:center;justify-content:center;';
+
+                var box = document.createElement('div');
+                box.style.cssText = 'background:#fff;border-radius:8px;padding:16px;width:90%;max-width:480px;';
+                box.innerHTML = '<p style="margin:0 0 10px;font-weight:bold;">Bank verification required</p>';
+
+                var iframe = document.createElement('iframe');
+                iframe.name = '3ds-iframe';
+                iframe.style.cssText = 'width:100%;height:400px;border:none;';
+
+                box.appendChild(iframe);
+                overlay.appendChild(box);
+                document.body.appendChild(overlay);
+
+                // POST to the 3DS URL inside the iframe
+                var form = document.createElement('form');
+                form.method = nextStep.method || 'POST';
+                form.action = nextStep.url;
+                form.target = '3ds-iframe';
+                var payload = nextStep.payload || {};
+                Object.keys(payload).forEach(function(k) {
+                    var inp = document.createElement('input');
+                    inp.type = 'hidden'; inp.name = k; inp.value = payload[k];
+                    form.appendChild(inp);
+                });
+                document.body.appendChild(form);
+                form.submit();
+
+                // Step 3: poll SumUp until status changes from PENDING
+                pollCheckoutStatus(checkoutId, overlay);
+            }
+
+            function pollCheckoutStatus(checkoutId, overlay) {
+                var attempts = 0;
+                var maxAttempts = 40; // 40 × 3s = 2 minutes max
+                var timer = setInterval(function() {
+                    attempts++;
+                    var form = new FormData();
+                    form.append('action', 'get_checkout_status');
+                    form.append('checkout_id', checkoutId);
+                    fetch(siteUrl + 'ajax/sumup-wallet.php', { method: 'POST', body: form })
+                        .then(function(r) { return r.json(); })
+                        .then(function(data) {
+                            if (data && data.status && data.status !== 'PENDING') {
+                                clearInterval(timer);
+                                if (overlay) overlay.remove();
+                                onPaymentSuccess({ response: data });
+                            } else if (attempts >= maxAttempts) {
+                                clearInterval(timer);
+                                if (overlay) overlay.remove();
+                                alert('Payment timed out. Please check your email for confirmation.');
+                                location.href = siteUrl;
+                            }
+                        });
+                }, 3000);
             }
 
             function onGooglePaymentButtonClicked() {
@@ -241,7 +351,7 @@ $apple_pay_domain   = parse_url(SITE_URL, PHP_URL_HOST) ?: ($_SERVER['HTTP_HOST'
                     supportedNetworks: ['visa', 'masterCard'],
                     merchantCapabilities: ['supports3DS'],
                     total: {
-                        label: '<?php echo addslashes($gp_merchant_name); ?>',
+                        label: '<?php echo addslashes($su_merchant_name); ?>',
                         amount: totalAmount,
                         type: 'final'
                     }
