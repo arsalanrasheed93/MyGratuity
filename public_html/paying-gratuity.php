@@ -97,7 +97,7 @@ if (isset($_POST["give"])):
   $previous_date_time_check = (isset($_POST["previous_date_time_check"]) ? mysqli_real_escape_string($myg_db, strip_tags($_POST["previous_date_time_check"])) : '0');
   $previous_date_time = (isset($_POST["previous_date_time"]) ? mysqli_real_escape_string($myg_db, strip_tags($_POST["previous_date_time"])) : '');
   if (!$previous_date_time_check): $previous_date_time = '1970-01-01 00:00:00'; endif;
-  $pay_processing_fee = $_POST["pay_processing_fee"];
+  $pay_processing_fee = isset($_POST["pay_processing_fee"]) ? $_POST["pay_processing_fee"] : '0';
   $gratuiter_fee = 0;
 
   if (!is_numeric($amount)):
@@ -110,10 +110,10 @@ if (isset($_POST["give"])):
     $amount_message = "Please enter minimun £2.";
   endif;
 
-  $tbp = $amount;
+  $tbp = floatval($amount);
   if ($pay_processing_fee=='1'):
-	$tbp = floatval($amount/(1-$comm));
-	$gratuiter_fee = number_format($tbp * $comm, 2);
+	$tbp = round(floatval($amount)/(1-$comm), 2);
+	$gratuiter_fee = number_format($tbp - floatval($amount), 2);
   endif;
   $amount = number_format($amount, 2);
 
@@ -142,7 +142,7 @@ if (isset($_POST["give"])):
 		require_once('vendor/sumup/sumup-ecom-php-sdk/src/SumUp/SumUp.php');
 
         $checkoutId='';
-        $check = mysqli_query($myg_db, "select `checkout_id`, `checkout_reference` from `myg_checkouts` where `amount` = '".$amount."' and `name` = '".$name."' and `personal_message` = '".$personal_message."' and `confirmation` = '".$confirmation."' and `gratuitees` = '".json_encode($gratus)."' and `previous_date` = '".$previous_date_time."' and `transaction_id` = ''") or die(mysqli_error($myg_db));
+        $check = mysqli_query($myg_db, "select `checkout_id`, `checkout_reference` from `myg_checkouts` where `amount` = '".$amount."' and `gratuiter_fee` = '".$gratuiter_fee."' and `name` = '".$name."' and `personal_message` = '".$personal_message."' and `confirmation` = '".$confirmation."' and `gratuitees` = '".json_encode($gratus)."' and `previous_date` = '".$previous_date_time."' and `transaction_id` = ''") or die(mysqli_error($myg_db));
 		
      if (mysqli_num_rows($check)>0):
 			$ch = mysqli_fetch_assoc($check);
@@ -314,7 +314,7 @@ endif;
 									<input class="form-check-input" checked name="pay_processing_fee" value="1" type="checkbox" role="switch" id="pay-processing-fee">
 									<label class="form-check-label" for="pay-processing-fee">Pay processing fee on behalf of Gratuitee</label>
 								</div>
-                                <div class="ms-auto" id="total-payable">Total payable is <span>£<?php echo formatMoney(floatval(20/(1-$comm))); ?></span></div>
+                                <div class="ms-auto" id="total-payable">Total payable is <span>£<?php echo formatMoney(floatval($tbp)); ?></span></div>
 							</div>
 
                             <input type="hidden" name="theamount" value="20">
@@ -464,7 +464,31 @@ endif;
 	$(document).ready(function(){
 		$('#custom-amount').blur(function(){
 			$('#custom-amount').formatCurrency({'symbol':''});
-		});
+		});.		
+
+		// ✅MHZ: added this to recalculate total on page load (handles browser back button)
+		function recalculateTotal() {
+			var selectedAmount = $('input[name="amount"]:checked').val();
+			var amount;
+
+			if (selectedAmount === 'custom') {
+				amount = parseFloat($('input[name="custom-amount"]').val());
+			} else {
+				amount = parseFloat(selectedAmount);
+			}
+
+			if (!isNaN(amount) && amount > 0) {
+				$('input[name="theamount"]').val(amount);
+				if ($('#pay-processing-fee').is(':checked')) {
+					amount = amount / (1 - <?php echo $comm; ?>);
+				}
+				amount = amount.toFixed(2);
+				$('#total-payable span').html('£' + amount);
+			}
+		}
+
+		recalculateTotal();
+
 	});
     
     $('input[name="amount"],input[name="custom-amount"]').change(function(){
